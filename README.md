@@ -1,6 +1,6 @@
 # Neura Island / Insula Neura
 
-Ediția educool3 pornește direct, fără autentificare sau panou de administrare. Progresul se salvează local în browser.
+Ediția educool3 are 35 de conturi noi: 30 de elevi (`user01`–`user30`) și 5 cadre didactice (`cd01`–`cd05`). Parolele se distribuie separat. Progresul se păstrează separat pentru fiecare cont.
 
 
 A 3D adventure game where kids (around age 10) learn how artificial intelligence and machine learning work. You play as **Bip**, a friendly robot whose brain was scrambled by a storm. **Professor Ada**, a hologram teacher, guides you across 13 learning islands. Each island teaches one layer of how AI works. Pass its test to earn a Knowledge Core, light up a ring of the Core Tower, and unlock the bridge to the next island.
@@ -175,3 +175,7 @@ Every text field is an `{ en, ro }` pair.
 ## Tech
 
 Three.js r162 for 3D (the last version that still supports WebGL 1, so the game can use old graphics cards; keep it on 0.162.x), a custom physics engine, plain JavaScript and CSS for the interface, Vite plus `vite-plugin-singlefile` for the one-file build. No images, sounds or models are downloaded: everything is generated in code.
+
+## Administrare educool3
+
+Panoul este la `./admin/`. Contul `admin` poate adăuga și șterge conturi, reseta progresul și genera parole de 8 caractere. Schimbările actualizează `accounts.json` prin API-ul GitHub. Cheia dedicată este criptată în `admin/key.json`, cu parola administratorului. Datele de acces în clar se păstrează separat de repository.

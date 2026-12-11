@@ -1,5 +1,6 @@
 // Saved game state + a tiny event bus.
-const key = () => 'educool3-neuraisland-v1';
+import { getUser, getResetMarker } from './auth.js';
+const key = () => getUser() ? 'educool3-neura-island-save-v1:' + getUser() : null;
 
 function defaults() {
   return {
@@ -55,6 +56,21 @@ export function save() {
     if (key()) localStorage.setItem(key(), JSON.stringify(state));
   } catch {
     /* storage can be blocked; the game still works for this session */
+  }
+}
+
+// Progress reset requested from the admin/ page: applied once on each device.
+export function applyAdminReset() {
+  const marker = getResetMarker();
+  if (!marker || !key()) return;
+  const markerKey = 'educool3-neura-island-reset-v1:' + getUser();
+  try {
+    if (localStorage.getItem(markerKey) !== marker) {
+      localStorage.removeItem(key());
+      localStorage.setItem(markerKey, marker);
+    }
+  } catch {
+    /* storage can be blocked */
   }
 }
 
